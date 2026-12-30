@@ -8,7 +8,7 @@ Start in chat, review the proposed posts and check the account, media and local 
 
 ## Installation
 
-Download **hypefury-content-manager.zip** from the link above. Keep it zipped. GitHub's source archive contains the whole repository and is different from this file. You can [inspect the instructions](skills/hypefury-content-manager/SKILL.md) before installing.
+Download **hypefury-content-manager.zip** from the link above. Keep it zipped. GitHub's source archive contains the whole repository and is different from this file. You can [inspect the instructions](plugin/skills/hypefury-content-manager/SKILL.md) before installing.
 
 - **Claude** — Open **Customize → Skills**, choose **+ → Create skill → Upload a skill**, select the ZIP and enable it. See [Claude's skills guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 - **ChatGPT** — In **Plugins → Skills**, choose **Add → Upload from your computer** and select the ZIP. Install it if prompted. [Skills availability](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) depends on your plan and workspace settings.
@@ -44,10 +44,11 @@ For a manual installation, download the latest skill ZIP and replace your previo
 
 [Open an issue](https://github.com/Hypefury/hypefury-skills/issues/new) with the release version, assistant, a fictional example prompt, what you expected and what happened. Tell us where the voice sounded wrong or where a step was unclear. Issues are public. Leave out private posts, account details, screenshots with personal data and upload links. For account help, use [private support](https://hypefury.crisp.help/en-us/).
 
-[License](LICENSE) · [Privacy](https://hypefury.com/privacy-policy/) · [Terms](https://hypefury.com/terms-of-service)
+[License](plugin/LICENSE) · [Privacy](https://hypefury.com/privacy-policy/) · [Terms](https://hypefury.com/terms-of-service)
 
 ## Maintenance
 
 This repository is the source of truth for the skill, examples, tests and release packages.
+The [Claude plugin](plugin/) contains the skill used for both ZIP packages.
 See the [release guide](docs/releases.md), [offline evaluation](docs/evaluation.md) and
 [client walkthrough](docs/walkthrough.md).

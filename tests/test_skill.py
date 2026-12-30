@@ -7,9 +7,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from scripts.evaluate import GUIDE, generate, scenarios
-from scripts.package_content_manager import NAME, ROOT
+from scripts.package_content_manager import NAME, PLUGIN
 
-SKILL = ROOT / 'skills' / NAME
+SKILL = PLUGIN / 'skills' / NAME
 REFERENCES = SKILL / 'references'
 
 

@@ -1,6 +1,6 @@
 # Maintain Hypefury Content Manager
 
-Edit [the skill](../skills/hypefury-content-manager/SKILL.md) and its references here.
+Edit [the skill](../plugin/skills/hypefury-content-manager/SKILL.md) and its references here.
 Use fictional examples when turning feedback into a regression test. If a guide is added
 or removed, review the file list in [the packager](../scripts/package_content_manager.py).
 Keep the install instructions, plugin metadata and server address in this repository.
@@ -24,7 +24,7 @@ Only the skill folder and its references belong in the standalone download.
 
 ## Publish a manual download
 
-1. For a skill release, update the version in [the plugin manifest](../.claude-plugin/plugin.json).
+1. For a skill release, update the version in [the plugin manifest](../plugin/.claude-plugin/plugin.json).
    Use a patch for corrections, a minor version for new workflows and a major version
    for breaking changes. Review the changes and run the checks above.
 2. From the approved clean commit on main, rerun the packager. Tag that commit with
@@ -37,7 +37,10 @@ Only the skill folder and its references belong in the standalone download.
 
 ## Directory packages
 
-For [Claude](https://claude.com/docs/directory/publish), use the repository root on main.
+For [Claude](https://claude.com/docs/directory/publish), select the repository
+`Hypefury/hypefury-skills`, branch `main`, and plugin path [`plugin`](../plugin/).
+The folder contains the manifest, icon, MCP configuration, README, license and skill.
+Keep scripts, tests and maintenance documents outside it. Revalidate this folder before submission.
 Verify a single skill and a single Hypefury server and pair with the existing connector.
 Review changes to the tracked branch before merging.
 
