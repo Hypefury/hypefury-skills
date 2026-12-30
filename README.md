@@ -4,7 +4,7 @@
 
 Use your AI assistant to develop ideas, turn an article into posts for different networks, or plan around your Hypefury Queue. The skill gives your assistant writing and scheduling instructions. You can start with your own notes in chat. To use your saved voice, read the Queue or save and schedule posts, connect Hypefury separately.
 
-**Public beta.** We checked the examples against Hypefury's tools locally. End-to-end behavior in ChatGPT and Claude is still being evaluated. Start in chat, review the proposed posts and check the account, media and local time before approving anything.
+Start in chat, review the proposed posts and check the account, media and local time before approving anything.
 
 ## Installation
 
@@ -45,3 +45,9 @@ For a manual installation, download the latest skill ZIP and replace your previo
 [Open an issue](https://github.com/Hypefury/hypefury-skills/issues/new) with the release version, assistant, a fictional example prompt, what you expected and what happened. Tell us where the voice sounded wrong or where a step was unclear. Issues are public. Leave out private posts, account details, screenshots with personal data and upload links. For account help, use [private support](https://hypefury.crisp.help/en-us/).
 
 [License](LICENSE) · [Privacy](https://hypefury.com/privacy-policy/) · [Terms](https://hypefury.com/terms-of-service)
+
+## Maintenance
+
+This repository is the source of truth for the skill, examples, tests and release packages.
+See the [release guide](docs/releases.md), [offline evaluation](docs/evaluation.md) and
+[client walkthrough](docs/walkthrough.md).
