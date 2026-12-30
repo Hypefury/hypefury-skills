@@ -4,7 +4,7 @@
 
 Use your AI assistant to develop ideas, turn an article into posts for different networks, or plan around your Hypefury Queue. The skill gives your assistant writing and scheduling instructions. You can start with your own notes in chat. To use your saved voice, read the Queue or save and schedule posts, connect Hypefury separately.
 
-**Public beta.** We checked the examples against Hypefury's tools locally. End-to-end behavior in ChatGPT and Claude is still being evaluated. Start in chat, review the proposed posts and check the account, media and local time before approving anything.
+Start in chat, review the proposed posts and check the account, media and local time before approving anything.
 
 ## Installation
 
