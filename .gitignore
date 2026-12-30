@@ -1,0 +1,4 @@
+__pycache__/
+*.zip
+*.zip.sha256
+scores.csv
