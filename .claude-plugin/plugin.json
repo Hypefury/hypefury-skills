@@ -1,0 +1,9 @@
+{
+  "name": "hypefury",
+  "version": "0.1.0",
+  "description": "Draft social posts in your voice, adapt them for each network and schedule approved posts with Hypefury.",
+  "author": {
+    "name": "Hypefury, Inc."
+  },
+  "homepage": "https://hypefury.com/mcp"
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hypefury": {
+      "type": "http",
+      "url": "https://app.hypefury.com/mcp"
+    }
+  }
+}
