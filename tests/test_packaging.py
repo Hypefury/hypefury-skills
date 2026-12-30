@@ -7,7 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from scripts.package_content_manager import (
-    FILES, NAME, ROOT, URL, package, release_version, skill_files, version,
+    FILES, NAME, PLUGIN, URL, package, release_version, skill_files, version,
 )
 
 
@@ -17,6 +17,22 @@ class PackagingTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.output = Path(temp.name).resolve()
         self.download = self.output / f'{NAME}.zip'
+
+    def test_claude_folder_contains_only_installable_files(self):
+        expected = {
+            '.claude-plugin/plugin.json', '.claude-plugin/icon.png', '.mcp.json',
+            'README.md', 'LICENSE', *(f'skills/{NAME}/{path}' for path in FILES),
+        }
+        paths = list(PLUGIN.rglob('*'))
+        self.assertFalse(PLUGIN.is_symlink())
+        for path in paths:
+            self.assertFalse(path.is_symlink(), path)
+        files = {path.relative_to(PLUGIN).as_posix() for path in paths if path.is_file()}
+        self.assertEqual(files, expected)
+        self.assertGreaterEqual(len((PLUGIN / 'README.md').read_text(encoding='utf8').split()), 40)
+        text_size = sum(path.stat().st_size for path in paths
+                        if path.is_file() and path.suffix != '.png')
+        self.assertLessEqual(text_size, 500 * 1024)
 
     def test_public_package_is_reproducible_and_skill_only(self):
         release_version()
@@ -31,10 +47,10 @@ class PackagingTests(unittest.TestCase):
         with ZipFile(self.download) as archive:
             self.assertEqual(archive.namelist(), sorted(f'{NAME}/{path}' for path in FILES))
             for path in archive.namelist():
-                self.assertEqual(archive.read(path), (ROOT / 'skills' / path).read_bytes())
+                self.assertEqual(archive.read(path), (PLUGIN / 'skills' / path).read_bytes())
 
     def test_invalid_skill_tree_is_refused(self):
-        root = shutil.copytree(ROOT / 'skills' / NAME, self.output / NAME)
+        root = shutil.copytree(PLUGIN / 'skills' / NAME, self.output / NAME)
         extra = root / 'unexpected.txt'
         extra.write_text('unlisted')
         with self.assertRaises(ValueError):
@@ -48,7 +64,7 @@ class PackagingTests(unittest.TestCase):
         entry.unlink()
         with self.assertRaises(ValueError):
             skill_files(root)
-        entry.symlink_to(ROOT / 'skills' / NAME / 'SKILL.md')
+        entry.symlink_to(PLUGIN / 'skills' / NAME / 'SKILL.md')
         with self.assertRaises(ValueError):
             skill_files(root)
 

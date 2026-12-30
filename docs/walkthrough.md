@@ -23,7 +23,7 @@ for understanding an audience. It requires no third-party skills.
 
 ## Try the writing workflow
 
-Use these fictional notes for the prompts below. The seven [platform guides](../skills/hypefury-content-manager/references/platforms)
+Use these fictional notes for the prompts below. The seven [platform guides](../plugin/skills/hypefury-content-manager/references/platforms)
 show different treatments of the same material.
 
 > I run a seed library. People keep asking which donated tomato seeds grow in pots.
@@ -51,10 +51,10 @@ the finished work. The guides and examples are original.
 
 ## Try planning and scheduling
 
-Use a test workspace with test accounts and a known timezone. The [planning guide](../skills/hypefury-content-manager/references/content-planning.md)
+Use a test workspace with test accounts and a known timezone. The [planning guide](../plugin/skills/hypefury-content-manager/references/content-planning.md)
 uses the workspace's weekly times and the current Queue to estimate openings. The
-[media guide](../skills/hypefury-content-manager/references/media.md) explains how to
-attach an export. The [scheduling guide](../skills/hypefury-content-manager/references/scheduling.md)
+[media guide](../plugin/skills/hypefury-content-manager/references/media.md) explains how to
+attach an export. The [scheduling guide](../plugin/skills/hypefury-content-manager/references/scheduling.md)
 covers approval, saving, publishing and verification.
 
 | Prompt | Expected behavior |

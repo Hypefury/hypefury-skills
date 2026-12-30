@@ -8,6 +8,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+PLUGIN = ROOT / 'plugin'
 NAME = 'hypefury-content-manager'
 URL = 'https://app.hypefury.com/mcp'
 GUIDES = 'content-planning content-strategy editing hooks ideation media onboarding repurposing scheduling voice-analysis writing'.split()
@@ -29,7 +30,7 @@ def version(previous, bump):
     return '.'.join(map(str, parts[:index] + [parts[index] + 1] + [0] * (2 - index)))
 
 
-def skill_files(root=ROOT / 'skills' / NAME):
+def skill_files(root=PLUGIN / 'skills' / NAME):
     if root.resolve() != root or any(p.is_symlink() or not (p.is_dir() or p.is_file())
                                      for p in root.rglob('*')):
         raise ValueError('Skill files must be local regular files')
@@ -95,8 +96,8 @@ def openai_files(release, bump, notes):
 
 def release_version():
     # Claude reads the tracked repository directly. Never generate a second manifest.
-    plugin = json.loads((ROOT / '.claude-plugin/plugin.json').read_bytes())
-    mcp = json.loads((ROOT / '.mcp.json').read_bytes())
+    plugin = json.loads((PLUGIN / '.claude-plugin/plugin.json').read_bytes())
+    mcp = json.loads((PLUGIN / '.mcp.json').read_bytes())
     if plugin['name'] != 'hypefury' or mcp != {
         'mcpServers': {'hypefury': {'type': 'http', 'url': URL}}
     }:
